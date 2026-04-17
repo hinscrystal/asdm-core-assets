@@ -1,126 +1,168 @@
-# ASDM Core Assets Repository
+# ASDM Core Assets
 
 ## Overview
 
-ASDM Core Assets is a repository containing essential resources for the [ASDM](https://asdm.ai) (AI-First System Development Methodology) system. It includes toolsets, specifications, and contexts that are used to manage and enhance software development processes.
+ASDM Core Assets is the centralized resource repository for the [ASDM](https://asdm.ai) (AI-First System Development Methodology) system. It provides shared toolsets, specifications, skills, and contexts that the [ASDM Platform](https://platform.asdm.ai) syncs and distributes to AI-assisted development workflows.
 
-This repository is used by [ASDM Platform](https://platform.asdm.ai) to provide a centralized location for managing and sharing these resources. The platform will sync the contents of this repository as shared resources and provide a UI for managing and utilizing them.
+The repository also includes **CI/CD pipelines** (GitHub Actions and Jenkins) that integrate with [CodeBuddy](https://www.npmjs.com/package/@tencent-ai/codebuddy-code) to execute AI-driven tasks on target workspace repositories automatically.
 
 ## Directory Structure
 
 ```
-README.md                     # ASDM核心存储库 总说明文件，当前文件
-.github/                      # GitHub 资源目录
-│   ├── README.md             # GitHub Action 说明文件
-│   └── workflows/
-│       ├── asdm-workspace-init-pipeline.yml  # ASDM 工作区初始化workflow
-│       ├── asdm-workspace-execution.yml      # ASDM 工作区任务执行通用workflow
-│       └── asdm-context-space-sync.yml       # 用于同步上下文注册表的workflow
+README.md                               # This file
+.codebuddy/
+│   ├── rules/project-rules.mdc         # Project-level rules (English-only policy)
+│   └── commands/                       # CodeBuddy slash commands
+│       ├── asdm-git-message.md
+│       ├── asdm-import-specs.md
+│       ├── asdm-import-skill.md
+│       └── summarize.md
+.github/
+│   └── workflows/                      # GitHub Actions workflows
+│       ├── asdm-workspace-execution.yml      # Execute CodeBuddy tasks on a workspace
+│       ├── asdm-workspace-init-pipeline.yml  # Workspace initialization pipeline
+│       ├── asdm-context-space-sync.yml       # Sync context registry
+│       ├── specs-package.yml                  # Package specs
+│       ├── skill-package.yml                  # Package skills
+│       └── toolsets-package.yml              # Package toolsets
+.jenkins/
+│   └── workflows/                      # Jenkins pipeline variants (Docker, K8s, no-Docker)
 asdm-core-assets/
-│   ├── README.md             # ASDM资产说明文件
-│   ├── toolsets/             # 工具包目录
-│   │   ├── toolsets-registry.json   # 工具包注册表文件
-│   │   ├── sample-toolset/          # 示例工具包
-│   │   │   ├── README.md
-│   │   │   ├── INSTALL.md
-│   │   │   ├── actions/
-│   │   │   │   ├── action-tool-001.md
-│   │   │   │   └── action-tool-002.md
-│   │   │   ├── specs/
-│   │   │   │   ├── specs4action001.md
-│   │   │   │   └── specs4action002.md
-│   │   │   └── tools/
-│   │   ├── context-builder/         # Context Builder 工具包
-│   │   └── spec-builder-agile-standard/  # Agile Spec Builder 工具包
-│   ├── specs/                 # 规约目录
-│   │   ├── specs-registry.json
-│   │   └── reactjs/
-│   │       ├── reactjs-coding-standard.md
-│   │       ├── reactjs-performance-guidelines.md
-│   │       └── reactjs-testing-guidelines.md
-│   ├── skills/                # 技能目录
-│   │   ├── skills-registry.json     # 技能注册表文件
-│   │   ├── pdf-official/            # PDF处理技能
-│   │   │   ├── README.md
-│   │   │   ├── SKILL.md
-│   │   │   ├── reference.md
-│   │   │   ├── forms.md
-│   │   │   └── scripts/             # 自动化脚本目录
-│   │   └── pptx/                    # PPT演示文稿技能
-│   │       ├── README.md
-│   │       ├── SKILL.md
-│   │       ├── html2pptx.md
-│   │       ├── ooxml.md
-│   │       ├── scripts/             # 功能脚本目录
-│   │       └── ooxml/              # Office Open XML资源
-│   └── contexts/              # 上下文存储
-│       ├── contexts-registry.json
-│       └── {context-space-guid}/
-│           ├── README.md
-│           ├── manifest.json
-│           └── {resource-guid}/
-│               └── README.md
+│   ├── README.md                       # Core assets overview
+│   ├── toolsets/                       # Toolsets directory
+│   │   ├── toolsets-registry.json      # Toolset registry
+│   │   ├── basic-tools/                # Basic development tools
+│   │   ├── context-builder/            # Workspace context builder
+│   │   ├── prd-builder/               # PRD planning and execution
+│   │   └── sample-toolset/            # Sample toolset (structure reference)
+│   ├── specs/                          # Specifications directory
+│   │   ├── specs-registry.json         # Specs registry
+│   │   ├── reactjs/                    # React.js coding standards
+│   │   ├── nextjs-react-tailwind/      # Next.js + React + Tailwind guidelines
+│   │   ├── playwright-accessibility-testing/  # Playwright accessibility testing
+│   │   ├── playwright-integration-testing/    # Playwright integration testing
+│   │   ├── playwright-e2e-testing/            # Playwright E2E testing
+│   │   ├── java-springboot-jpa/               # Java Spring Boot JPA guidelines
+│   │   ├── java-general/                      # General Java best practices
+│   │   ├── vue3-composition-api/              # Vue 3 Composition API guidelines
+│   │   └── typescript-vite-vue-tailwind-daisyui/  # TS + Vite + Vue + Tailwind + DaisyUI
+│   ├── skills/                         # Skills directory
+│   │   ├── skills-registry.json        # Skills registry
+│   │   ├── pdf-official/               # PDF processing toolkit
+│   │   └── pptx/                       # PowerPoint creation and editing
+│   └── contexts/                       # Context storage
+│       ├── contexts-registry.json      # Context registry
+│       └── {context-space-guid}/       # Per-context-space directories
+tools/
+│   └── codebuddy-log-parser/           # TypeScript CLI for parsing CodeBuddy logs
+│       ├── package.json
+│       ├── tsconfig.json
+│       └── src/                        # Parser, formatter, and type definitions
+asdm-workspace-exec-result/             # Execution output directory
 ```
 
 ## Components
 
 ### Toolsets
 
-Toolsets provide reusable functionality for AI-assisted development. Each toolset includes:
+Reusable bundles of actions, specs, and tools for AI coding assistants.
 
-- **Actions**: Slash commands for AI coding tools
-- **Specs**: Internal specifications and rules
-- **Tools**: CLI utilities for various tasks
+| ID | Name | Description | Version |
+|---|---|---|---|
+| `basic-tools` | Basic Tools | Basic tools for AI-assisted development (git commit, project start) | 0.0.2 |
+| `context-builder` | Context Builder | Build context from workspace sources | 0.0.1 |
+| `prd-builder` | PRD Builder | Plan and execute PRD-driven tasks | 0.0.2 |
+| `sample-toolset` | Sample Toolset | Structure reference and demonstration | 0.0.1 |
 
-Available toolsets:
-- `sample-toolset`: Example toolset demonstrating structure
-- `context-builder`: Build context from workspaces
-- `spec-builder-agile-standard`: Generate Agile documentation
-
-### Skills
-
-Skills provide specialized capabilities for AI coding assistants. Each skill includes:
-
-- **SKILL.md**: Main skill documentation with comprehensive workflows
-- **Scripts**: Automation scripts and tools for specific tasks
-- **Documentation**: Supporting documentation for detailed usage
-- **Examples**: Code examples and best practices
-
-Available skills:
-- `pdf-official`: Comprehensive PDF manipulation toolkit for text extraction, table processing, form filling, and document operations
-- `pptx`: PowerPoint presentation capabilities for creating, editing, and converting presentations using HTML-to-PPTX and Office Open XML manipulation
+Each toolset contains:
+- **Actions** — Slash commands for AI coding tools
+- **Specs** — Internal specifications and rules
+- **Tools** — CLI utilities for various tasks
 
 ### Specs
 
-General specifications (rules) for various technology stacks. These specs are automatically added by `asdm-bootstrapper` as needed.
+Coding standards and best-practice guidelines for specific technology stacks. Specs are automatically added by `asdm-bootstrapper` based on project needs.
+
+| ID | Name | Description |
+|---|---|---|
+| `reactjs` | React.js Development Specs | Coding standards and guidelines for React.js |
+| `nextjs-react-tailwind` | Next.js React Tailwind Specs | Standards for Next.js with React, TypeScript, Tailwind CSS, and Shadcn UI |
+| `playwright-accessibility-testing` | Playwright Accessibility Testing | Guidelines for accessibility testing with Playwright and axe-core |
+| `playwright-integration-testing` | Playwright Integration Testing | Guidelines for integration testing with Playwright and TypeScript |
+| `playwright-e2e-testing` | Playwright E2E Testing | End-to-end UI testing guidelines with Playwright |
+| `java-springboot-jpa` | Java Spring Boot JPA Specs | Standards for Spring Boot 3 with JPA (SOLID, DRY, KISS, YAGNI) |
+| `java-general` | Java General Purpose Specs | Comprehensive Java guidelines based on Effective Java |
+| `vue3-composition-api` | Vue 3 Composition API Specs | Guidelines for Vue 3 with Composition API and TypeScript |
+| `typescript-vite-vue-tailwind-daisyui` | TS Vite Vue Tailwind DaisyUI Specs | Full-stack guidelines for TS + Vite + Vue + Tailwind + DaisyUI |
+
+### Skills
+
+Specialized capabilities with automation scripts and workflows.
+
+| ID | Name | Capabilities |
+|---|---|---|
+| `pdf-official` | PDF Processing Official | Text/table extraction, PDF creation, merge/split, form filling, watermarking, OCR, batch processing |
+| `pptx` | PPTX Presentation | Create/edit presentations, HTML-to-PPTX conversion, OOXML manipulation, thumbnails, text inventory |
+
+Each skill includes:
+- **SKILL.md** — Main documentation with comprehensive workflows
+- **Scripts** — Python/JavaScript automation scripts
+- **Documentation** — Supporting reference material
 
 ### Contexts
 
-Storage for all context spaces processed by ASDM, creating a unified repository for AI context.
+Storage for context spaces processed by ASDM, creating a unified repository of AI context for workspaces.
+
+## CI/CD Integration
+
+The repository includes pipeline definitions for automated workspace execution:
+
+- **GitHub Actions** (`.github/workflows/`) — 6 workflows for workspace execution, initialization, context sync, and asset packaging
+- **Jenkins** (`.jenkins/workflows/`) — 6 pipeline variants supporting Docker, Kubernetes, and no-Docker execution environments
+
+The main workflow (`asdm-workspace-execution.yml`) clones a target workspace, runs CodeBuddy with a specified prompt, and optionally creates pull requests. It supports both GitHub and Azure DevOps repositories.
+
+## CodeBuddy Log Parser
+
+A TypeScript CLI tool at `tools/codebuddy-log-parser/` for parsing and formatting CodeBuddy conversation logs.
+
+```bash
+# Install dependencies
+cd tools/codebuddy-log-parser && npm install
+
+# Development
+npm run dev -- --input log.jsonl --format human-chat
+
+# Build and run
+npm run build && npm start -- --input log.jsonl --format text
+```
+
+Supports output formats: `text`, `json`, `human-chat`. Accepts file input or stdin piping, and supports streaming mode for real-time log parsing.
 
 ## Usage
 
-1. Browse the toolsets directory for available tools
-2. Check `toolsets-registry.json` for toolset information
-3. Review skills for specialized capabilities and workflows
-4. Check `skills-registry.json` for skill information
-5. Review specs for coding standards and guidelines
-6. Use context spaces for AI-assisted development
+1. Browse `asdm-core-assets/toolsets/` for available toolsets; see `toolsets-registry.json` for metadata
+2. Browse `asdm-core-assets/skills/` for specialized capabilities; see `skills-registry.json` for metadata
+3. Browse `asdm-core-assets/specs/` for coding standards; see `specs-registry.json` for metadata
+4. Use context spaces under `asdm-core-assets/contexts/` for AI-assisted development
+5. Trigger workspace execution via GitHub Actions or Jenkins pipelines
 
 ## Integration
 
 This repository integrates with:
-- [ASDM Platform](https://platform.asdm.ai) - For managing and sharing resources
-- AI coding assistants - For context injection and tool usage
-- `asdm-bootstrapper` - For automatic installation and updates
+
+- **[ASDM Platform](https://platform.asdm.ai)** — Centralized management and distribution of assets
+- **AI coding assistants** — Context injection, tool usage, and skill execution
+- **`asdm-bootstrapper`** — Automatic installation and updates of specs and toolsets
+- **CodeBuddy** — AI-driven task execution in CI/CD pipelines
 
 ## Contributing
 
-Contributions are welcome! Please:
-1. Follow the existing directory structure
-2. Add appropriate documentation
-3. Update registry files as needed
-4. Submit pull requests for review
+1. Follow the existing directory structure and naming conventions
+2. All content must be in English (see `.codebuddy/rules/project-rules.mdc`)
+3. Add appropriate documentation (README.md, SKILL.md, etc.)
+4. Update registry JSON files as needed
+5. Submit pull requests for review
 
 ## License
 
