@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "activeWorkspaceId": "1",
+  "toolsetIds": [],
+  "specIds": [],
+  "contextIds": [],
+  "workspaces": {
+    "1": {
+      "registryVersion": "snapshot-1.0.0",
+      "toolsetIds": [
+        "prd-builder",
+        "basic-tools"
+      ],
+      "specIds": [],
+      "contextIds": [],
+      "updatedAt": "2026-04-29T10:16:57.769Z"
+    }
+  }
+}

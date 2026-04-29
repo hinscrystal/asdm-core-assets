@@ -1,0 +1,14 @@
+{
+  "registry_id": "basic-tools",
+  "name": "basic-tools",
+  "description": "basic-tools.",
+  "version": "0.3.0",
+  "downloadUrl": "basic-tools.zip",
+  "entryPoint": "basic-tools/README.md",
+  "dateCreated": "2026-04-20T00:00:00Z",
+  "dateUpdated": "2026-04-20T00:00:00Z",
+  "createdBy": "ASDM Platform",
+  "updatedBy": "ASDM Platform",
+  "configType": "toolset",
+  "commands": {"asdm-git-commit-message":"版本提交", "asdm-git-commit":"开发", "asdm-start-project":"设计"}
+}
