@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "activeWorkspaceId": "1",
+  "toolsetIds": [],
+  "specIds": [],
+  "contextIds": [],
+  "workspaces": {
+    "1": {
+      "registryVersion": "snapshot-1.0.0",
+      "toolsetIds": [
+        "code-analyzer",
+        "database-design",
+        "toolset-builder"
+      ],
+      "specIds": [],
+      "contextIds": [],
+      "updatedAt": "2026-04-29T03:36:53.853Z"
+    }
+  }
+}
