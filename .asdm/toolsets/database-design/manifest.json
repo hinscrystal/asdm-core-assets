@@ -1,0 +1,14 @@
+{
+	"registry_id": "database-design",
+	"name": "database-design",
+	"description": "基于需求PRD文档和当前的数据库结构，设计当前需求开发时需要进行的数据库变更内容，必须输出可执行的数据库变更脚本。",
+	"version": "0.1.1",
+	"downloadUrl": "database-design.zip",
+	"entryPoint": "database-design/README.md",
+	"dateCreated": "2026-01-21T00:00:00Z",
+	"dateUpdated": "2026-01-21T00:00:00Z",
+	"createdBy": "ASDM Platform",
+	"updatedBy": "ASDM Platform",
+	"configType": "toolset",
+	"commands": ["asdm-db-analyze","asdm-db-model","asdm-db-plan","asdm-db-generate","asdm-db-full"]
+}
