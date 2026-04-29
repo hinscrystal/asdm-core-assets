@@ -1,0 +1,14 @@
+{
+	"registry_id": "toolset-builder",
+	"name": "Toolset Builder",
+	"description": "A toolset for helping developers create new ASDM toolsets efficiently.",
+	"version": "0.0.1",
+	"downloadUrl": "toolset-builder.zip",
+	"entryPoint": "toolset-builder/README.md",
+	"dateCreated": "2026-04-21T00:00:00Z",
+	"dateUpdated": "2026-01-21T00:00:00Z",
+	"createdBy": "ASDM Platform",
+	"updatedBy": "ASDM Platform",
+	"configType": "toolset",
+	"commands": ["asdm-complete-toolset", "asdm-create-specs", "asdm-define-features", "asdm-init-toolset"]
+}
