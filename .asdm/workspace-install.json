@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "activeWorkspaceId": "2",
+  "toolsetIds": [
+    "code-analyzer"
+  ],
+  "specIds": [],
+  "contextIds": [],
+  "workspaces": {
+    "1": {
+      "registryVersion": "snapshot-1.0.0",
+      "toolsetIds": [
+        "code-analyzer",
+        "database-design",
+        "toolset-builder"
+      ],
+      "specIds": [],
+      "contextIds": [
+        "1",
+        "2"
+      ],
+      "updatedAt": "2026-04-29T07:24:24.450Z"
+    },
+    "2": {
+      "registryVersion": "snapshot-1.0.0",
+      "toolsetIds": [],
+      "specIds": [],
+      "contextIds": [
+        "3"
+      ],
+      "updatedAt": "2026-04-29T07:46:49.750Z"
+    }
+  }
+}
