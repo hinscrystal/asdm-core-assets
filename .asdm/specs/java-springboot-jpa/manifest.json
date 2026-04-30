@@ -1,0 +1,14 @@
+{
+  "registry_id": "java-springboot-jpa",
+  "name": "java-springboot-jpa",
+  "description": "java-springboot-jpa",
+  "version": "1.0.1",
+  "downloadUrl": "java-springboot-jpa.zip",
+  "entryPoint": "java-springboot-jpa/README.md",
+  "dateCreated": "2026-04-18T00:00:00Z",
+  "dateUpdated": "2026-04-18T00:00:00Z",
+  "createdBy": "ASDM Platform",
+  "updatedBy": "ASDM Platform",
+  "configType": "spec",
+  "commands": {"/architecture-design":"architecture-design", "/dtos":"dtos", "/entities":"entities", "/repositories":"repositories"}
+}
