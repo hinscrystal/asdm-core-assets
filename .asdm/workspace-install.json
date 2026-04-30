@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "activeWorkspaceId": "2",
+  "toolsetIds": [
+    "basic-tools",
+    "context-builder-7"
+  ],
+  "specIds": [],
+  "contextIds": [],
+  "workspaces": {
+    "1": {
+      "registryVersion": "snapshot-1.0.0",
+      "toolsetIds": [
+        "prd-builder"
+      ],
+      "specIds": [
+        "java-springboot-jpa"
+      ],
+      "contextIds": [
+        "1"
+      ],
+      "updatedAt": "2026-04-30T07:08:34.845Z"
+    },
+    "2": {
+      "registryVersion": "snapshot-1.0.0",
+      "toolsetIds": [
+        "context-builder-7"
+      ],
+      "specIds": [],
+      "contextIds": [
+        "1"
+      ],
+      "updatedAt": "2026-04-30T07:31:09.908Z"
+    }
+  }
+}
